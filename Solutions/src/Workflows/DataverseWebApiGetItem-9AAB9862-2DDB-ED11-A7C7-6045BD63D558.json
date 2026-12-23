@@ -1,0 +1,156 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_webcontents_1": {
+        "runtimeSource": "invoker",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedwebcontents_ccbc1"
+        },
+        "api": {
+          "name": "shared_webcontents"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedcommondataserviceforapps_ceab7"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "環境の URL (ya_SasagoEnvironmentUrl)": {
+          "defaultValue": "https://yourorg.crm7.dynamics.com",
+          "type": "String",
+          "metadata": {
+            "schemaName": "ya_SasagoEnvironmentUrl",
+            "description": "Web API を呼び出す環境の URL。末尾の / は付けない"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "4c366ecc-c8a7-4fe0-a3ca-01203a78d9d6"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "CSV_テーブルの作成": {
+          "runAfter": {
+            "変数を初期化する": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "e8a92f9c-da1e-498e-be57-83715f8c0bcd"
+          },
+          "type": "Table",
+          "inputs": {
+            "from": "@variables('Result')",
+            "format": "CSV"
+          },
+          "description": "body('HTTP_要求を呼び出します')?['value']"
+        },
+        "HTTP_要求を呼び出します": {
+          "runAfter": {
+            "行を一覧にする": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "7b986527-6e74-45eb-9db6-748e6cbd777a"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_webcontents_1",
+              "operationId": "InvokeHttp",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_webcontents"
+            },
+            "parameters": {
+              "request/method": "GET",
+              "request/url": "@{parameters('環境の URL (ya_SasagoEnvironmentUrl)')}/api/data/v9.2/ya_myitems(@{first(outputs('行を一覧にする')?['body/value'])?['ya_myitemid']})",
+              "request/headers": {
+                "Accept": "application/json"
+              }
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          },
+          "description": "1 行目の MyItem を、ID を指定して取得する"
+        },
+        "行を一覧にする": {
+          "runAfter": {},
+          "metadata": {
+            "operationMetadataId": "b05c67d7-6f06-436e-9c77-afe56d874860"
+          },
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "ya_myitems",
+              "$filter": "ya_name ne null"
+            },
+            "authentication": {
+              "type": "Raw",
+              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']"
+            }
+          }
+        },
+        "変数を初期化する": {
+          "runAfter": {
+            "HTTP_要求を呼び出します": [
+              "Succeeded"
+            ]
+          },
+          "metadata": {
+            "operationMetadataId": "1680c3aa-0253-4f91-a824-453a6f24461d"
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Result",
+                "type": "array",
+                "value": [
+                  "@body('HTTP_要求を呼び出します')"
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}
