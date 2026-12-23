@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EntityRelationships xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <EntityRelationship Name="business_unit_ya_childitem" />
+  <EntityRelationship Name="business_unit_ya_myitem" />
+  <EntityRelationship Name="business_unit_ya_parentitem" />
+  <EntityRelationship Name="FileAttachment_ya_MyItem_ya_MyFile" />
+  <EntityRelationship Name="lk_ya_childitem_createdby" />
+  <EntityRelationship Name="lk_ya_childitem_modifiedby" />
+  <EntityRelationship Name="lk_ya_myitem_createdby" />
+  <EntityRelationship Name="lk_ya_myitem_modifiedby" />
+  <EntityRelationship Name="lk_ya_parentitem_createdby" />
+  <EntityRelationship Name="lk_ya_parentitem_modifiedby" />
+  <EntityRelationship Name="owner_ya_childitem" />
+  <EntityRelationship Name="owner_ya_myitem" />
+  <EntityRelationship Name="owner_ya_parentitem" />
+  <EntityRelationship Name="team_ya_childitem" />
+  <EntityRelationship Name="team_ya_myitem" />
+  <EntityRelationship Name="team_ya_parentitem" />
+  <EntityRelationship Name="TransactionCurrency_ya_MyItem" />
+  <EntityRelationship Name="user_ya_childitem" />
+  <EntityRelationship Name="user_ya_myitem" />
+  <EntityRelationship Name="user_ya_parentitem" />
+  <EntityRelationship Name="ya_account_ya_myitem_887" />
+  <EntityRelationship Name="ya_ChildItem_ya_ParentItem_ya_ParentItem" />
+  <EntityRelationship Name="ya_contact_ya_myitem_887" />
+  <EntityRelationship Name="ya_ya_myitem_MySystemUser_systemuser" />
+</EntityRelationships>

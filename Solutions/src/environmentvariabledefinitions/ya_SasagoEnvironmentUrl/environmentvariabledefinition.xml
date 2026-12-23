@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="ya_SasagoEnvironmentUrl">
+  <defaultvalue>https://yourorg.crm7.dynamics.com</defaultvalue>
+  <description default="フロー DataverseWebApiGetItem と DataverseWebApiListItems が Web API を呼び出す環境の URL (末尾の / なし)">
+    <label description="フロー DataverseWebApiGetItem と DataverseWebApiListItems が Web API を呼び出す環境の URL (末尾の / なし)" languagecode="1041" />
+  </description>
+  <displayname default="環境の URL">
+    <label description="環境の URL" languagecode="1041" />
+  </displayname>
+  <introducedversion>1.1.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

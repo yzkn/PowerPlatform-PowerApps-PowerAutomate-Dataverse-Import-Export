@@ -1,0 +1,348 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{f367c2a9-ca0d-47b6-8c1b-716c78319e5d}</formid>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{d431ef44-97ae-4c6c-b37f-9b59c064578d}" IsUserDefined="1">
+          <labels>
+            <label description="全般" languagecode="1041" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="false" showbar="false" IsUserDefined="0" id="{60c9b448-9ff7-4237-b4f1-2f1a9bc6299c}">
+                  <labels>
+                    <label description="全般" languagecode="1041" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{252a7988-6b9c-4d7e-8f51-bfe5cda703ee}">
+                        <labels>
+                          <label description="Name" languagecode="1041" />
+                        </labels>
+                        <control id="ya_name" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="ya_name" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b19ee7d0-17b1-40aa-aff6-3e919452a4bd}">
+                        <labels>
+                          <label description="所有者" languagecode="1041" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{75e5c668-0514-411f-b0d0-7a9778b644e8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyAutoNumber" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myautonumber" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_myautonumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{723eed9f-ee94-466f-8bc8-308040485e44}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyChoice" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mychoice" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="ya_mychoice" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{df7d236c-1a55-433a-b831-87b9f620283f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyChoices" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mychoices" classid="{4AA28AB7-9C13-4F57-A73D-AD894D048B5F}" datafieldname="ya_mychoices" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{17eb1817-dc4e-48b3-b97a-680e71c703ed}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyCurrency" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mycurrency" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ya_mycurrency" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{006fc2c3-92e1-4274-b57b-dbe909517dc1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyCurrency (基本)" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mycurrency_base" classid="{533B9E00-756B-4312-95A0-DC888637AC78}" datafieldname="ya_mycurrency_base" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6f624504-263f-487e-96be-036a90e40023}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyCustomer" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mycustomer" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_mycustomer" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{16c2d8f7-aafd-47f3-b4bb-115c00dbabaf}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyDateAndTimeTimeZoneIndependent" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mydateandtimetimezoneindependent" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_mydateandtimetimezoneindependent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{270d4fc3-a4c6-4fe8-8e18-f592683b4854}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyDateAndTimeUserLocal" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mydateandtimeuserlocal" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_mydateandtimeuserlocal" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ee48c31f-4383-462b-b214-d32c35be3249}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyDateOnlyDateOnly" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mydateonlydateonly" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_mydateonlydateonly" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{335e2a09-0175-4cbd-9dfb-b63b5b50e8f3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyDateOnlyTimeZoneIndependent" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mydateonlytimezoneindependent" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_mydateonlytimezoneindependent" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7e1f51ab-8c1a-49e8-8750-4e2174e7bb93}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyDateOnlyUserLocal" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mydateonlyuserlocal" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="ya_mydateonlyuserlocal" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3c2b4d9b-9fea-4946-8bae-760f15b13ef2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyDecimal" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mydecimal" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="ya_mydecimal" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ca06e2d0-9dd2-44ba-a006-751d4a18e42f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyDuration" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myduration" classid="{AA987274-CE4E-4271-A803-66164311A958}" datafieldname="ya_myduration" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{5e9a885b-12c3-40f3-b187-13e882385cea}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyEmail" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myemail" classid="{ADA2203E-B4CD-49BE-9DDF-234642B43B52}" datafieldname="ya_myemail" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{feac810f-9801-4374-a037-b3ac5b40b5a4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyFile" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myfile" classid="{0A7FF475-B016-4687-9CE5-042BFDBD6519}" datafieldname="ya_myfile" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a856c76e-2e43-42f8-86e3-adce253d03b4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyFloatingPointNumber" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myfloatingpointnumber" classid="{0D2C745A-E5A8-4C8F-BA63-C6D3BB604660}" datafieldname="ya_myfloatingpointnumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{0871dd85-beeb-4232-aae4-7ffde4bc4174}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyFormula" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myformula" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="ya_myformula" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{4d294a5d-8ed1-4ad6-9a9e-04b9ee5d48c1}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyImage" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myimage" classid="{7E548B0D-209C-477B-9DCD-F0F44472381D}" datafieldname="ya_myimage" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{65feb057-5882-4196-90c9-119b66491b7b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyLanguage" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mylanguage" classid="{671A9387-CA5A-4D1E-8AB7-06E39DDCF6B5}" datafieldname="ya_mylanguage" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{8ae93ee8-8b23-472c-ba55-33d5b742c444}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyMultilineRichText" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mymultilinerichtext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ya_mymultilinerichtext" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{91a4200a-7ee5-4f73-8e52-0c57a53b76c0}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyMultilineText" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mymultilinetext" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ya_mymultilinetext" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b04478a6-3d93-476d-ae7f-c9df75ba432a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyPhone" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myphone" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_myphone" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{87400cdc-bde4-491c-a532-08b8bb57a1dc}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyRichText" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myrichtext" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_myrichtext" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{df2304c5-3f57-497b-a9fb-687253362343}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MySystemUser" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mysystemuser" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ya_mysystemuser" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c4eaf92a-4b0f-4f02-ad63-d052e4654c7b}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyText" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mytext" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="ya_mytext" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{60e6ed32-3d31-434b-a9b1-cc8d16441512}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyTextArea" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mytextarea" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="ya_mytextarea" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{35bf774c-1ef7-4bed-add0-dec137cf97b9}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyTickerSymbol" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mytickersymbol" classid="{1E1FC551-F7A8-43AF-AC34-A8DC35C7B6D4}" datafieldname="ya_mytickersymbol" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{815885cc-5221-4919-b8fe-1f1102dc35d8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyTimezone" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mytimezone" classid="{7C624A0B-F59E-493D-9583-638D34759266}" datafieldname="ya_mytimezone" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d8c8d3f0-0694-4f2a-9660-069987d4979f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyURL" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myurl" classid="{71716B6C-711E-476C-8AB8-5D11542BFB47}" datafieldname="ya_myurl" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cc7feef3-5548-4ddc-b854-fdbe5562ad70}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyWholeNumber" languagecode="1041" />
+                        </labels>
+                        <control id="ya_mywholenumber" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="ya_mywholenumber" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6622c7f3-3ba8-4ddc-9200-568cccce7099}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="MyYesNo" languagecode="1041" />
+                        </labels>
+                        <control id="ya_myyesno" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="ya_myyesno" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{d6e2559f-53aa-4cc4-a137-65a2469722f7}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{73f22103-6e97-44b8-b747-c743d35a8479}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{369124eb-a7e0-45f8-986c-42cdceac46e6}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{30ff6be7-ac72-491b-a681-92844e47b277}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{40427917-99c5-40cb-b9b5-8b6630cf5107}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{04be483b-3052-4db8-abf6-5b8e3ffff4a9}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{386e7e29-b980-4aec-bf16-6a197ab9b8b7}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+            <cell id="{7886d282-8464-4272-b711-6320b1529195}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1041" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="情報" languagecode="1041" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="このエンティティ用のフォームです。" languagecode="1041" />
+    </Descriptions>
+  </systemform>
+</forms>

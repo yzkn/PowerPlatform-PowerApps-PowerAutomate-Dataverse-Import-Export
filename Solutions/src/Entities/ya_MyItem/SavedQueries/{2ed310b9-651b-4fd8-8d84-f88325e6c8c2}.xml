@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{2ed310b9-651b-4fd8-8d84-f88325e6c8c2}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="ya_name" select="1" icon="1" preview="1">
+        <row name="result" id="ya_myitemid">
+          <cell name="ya_name" width="300" />
+          <cell name="createdon" width="125" />
+          <cell name="ya_myautonumber" width="100" />
+          <cell name="ya_mychoice" width="100" />
+          <cell name="ya_mychoices" width="100" />
+          <cell name="ya_mycurrency" width="100" />
+          <cell name="ya_mycurrency_base" width="100" />
+          <cell name="ya_mycustomer" width="100" />
+          <cell name="ya_mydateandtimetimezoneindependent" width="100" />
+          <cell name="ya_mydateandtimeuserlocal" width="100" />
+          <cell name="ya_mydateonlydateonly" width="100" />
+          <cell name="ya_mydateonlytimezoneindependent" width="100" />
+          <cell name="ya_mydateonlyuserlocal" width="100" />
+          <cell name="ya_mydecimal" width="100" />
+          <cell name="ya_myduration" width="100" />
+          <cell name="ya_myemail" width="100" />
+          <cell name="ya_myfile" width="100" />
+          <cell name="ya_myfloatingpointnumber" width="100" />
+          <cell name="ya_myformula" width="100" />
+          <cell name="ya_myimage" width="100" />
+          <cell name="ya_mylanguage" width="100" />
+          <cell name="ya_mymultilinerichtext" width="100" />
+          <cell name="ya_mymultilinetext" width="100" />
+          <cell name="ya_myphone" width="100" />
+          <cell name="ya_myrichtext" width="100" />
+          <cell name="ya_mysystemuser" width="100" />
+          <cell name="ya_mytext" width="100" />
+          <cell name="ya_mytextarea" width="100" />
+          <cell name="ya_mytickersymbol" width="100" />
+          <cell name="ya_mytimezone" width="100" />
+          <cell name="ya_myurl" width="100" />
+          <cell name="ya_mywholenumber" width="100" />
+          <cell name="ya_myyesno" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="ya_myitem">
+          <attribute name="ya_myitemid" />
+          <attribute name="ya_name" />
+          <attribute name="createdon" />
+          <order attribute="ya_name" descending="false" />
+          <filter type="and">
+            <condition attribute="statecode" operator="eq" value="0" />
+          </filter>
+          <attribute name="ya_myautonumber" />
+          <attribute name="ya_mychoice" />
+          <attribute name="ya_mychoices" />
+          <attribute name="ya_mycurrency" />
+          <attribute name="ya_mycurrency_base" />
+          <attribute name="ya_mycustomer" />
+          <attribute name="ya_mydateandtimetimezoneindependent" />
+          <attribute name="ya_mydateandtimeuserlocal" />
+          <attribute name="ya_mydateonlydateonly" />
+          <attribute name="ya_mydateonlytimezoneindependent" />
+          <attribute name="ya_mydateonlyuserlocal" />
+          <attribute name="ya_mydecimal" />
+          <attribute name="ya_myduration" />
+          <attribute name="ya_myemail" />
+          <attribute name="ya_myfile" />
+          <attribute name="ya_myfloatingpointnumber" />
+          <attribute name="ya_myformula" />
+          <attribute name="ya_myimage" />
+          <attribute name="ya_mylanguage" />
+          <attribute name="ya_mymultilinerichtext" />
+          <attribute name="ya_mymultilinetext" />
+          <attribute name="ya_myphone" />
+          <attribute name="ya_myrichtext" />
+          <attribute name="ya_mysystemuser" />
+          <attribute name="ya_mytext" />
+          <attribute name="ya_mytextarea" />
+          <attribute name="ya_mytickersymbol" />
+          <attribute name="ya_mytimezone" />
+          <attribute name="ya_myurl" />
+          <attribute name="ya_mywholenumber" />
+          <attribute name="ya_myyesno" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="アクティブなMyItems" languagecode="1041" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

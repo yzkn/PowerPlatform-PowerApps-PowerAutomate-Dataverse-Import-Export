@@ -1,0 +1,309 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "ya_sharedcommondataserviceforapps_ceab7"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "4c366ecc-c8a7-4fe0-a3ca-01203a78d9d6"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "書き出す列",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "列の論理名をコンマで区切る (例: ya_name,ya_mytext)。空ならすべての列",
+                  "x-ms-content-hint": "TEXT"
+                }
+              },
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "元の件数を初期化する": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "元の件数",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          },
+          "runAfter": {}
+        },
+        "ページ番号を初期化する": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ページ番号",
+                "type": "integer",
+                "value": 1
+              }
+            ]
+          },
+          "runAfter": {
+            "元の件数を初期化する": [
+              "Succeeded"
+            ]
+          }
+        },
+        "続きがあるかを初期化する": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "続きがあるか",
+                "type": "boolean",
+                "value": true
+              }
+            ]
+          },
+          "runAfter": {
+            "ページ番号を初期化する": [
+              "Succeeded"
+            ]
+          }
+        },
+        "ページングCookieを初期化する": {
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "ページングCookie",
+                "type": "string",
+                "value": ""
+              }
+            ]
+          },
+          "runAfter": {
+            "続きがあるかを初期化する": [
+              "Succeeded"
+            ]
+          }
+        },
+        "行を一覧にする": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "ya_myitems",
+              "$select": "@if(empty(trim(coalesce(triggerBody()?['text'], ''))), '*', trim(triggerBody()?['text']))"
+            },
+            "authentication": "@parameters('$authentication')"
+          },
+          "runAfter": {
+            "ページングCookieを初期化する": [
+              "Succeeded"
+            ]
+          },
+          "runtimeConfiguration": {
+            "paginationPolicy": {
+              "minimumItemCount": 100000
+            }
+          }
+        },
+        "最後のページまで数える": {
+          "type": "Until",
+          "expression": "@equals(variables('続きがあるか'), false)",
+          "limit": {
+            "count": 2000,
+            "timeout": "PT1H"
+          },
+          "runAfter": {
+            "行を一覧にする": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "1_ページ分の_ID_を取得する": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "ya_myitems",
+                  "fetchXml": "<fetch count=\"5000\" page=\"@{variables('ページ番号')}\" @{variables('ページングCookie')}><entity name=\"ya_myitem\"><attribute name=\"ya_myitemid\" /><order attribute=\"ya_myitemid\" /></entity></fetch>"
+                },
+                "authentication": "@parameters('$authentication')"
+              },
+              "runAfter": {}
+            },
+            "元の件数に加える": {
+              "type": "IncrementVariable",
+              "inputs": {
+                "name": "元の件数",
+                "value": "@length(outputs('1_ページ分の_ID_を取得する')?['body/value'])"
+              },
+              "runAfter": {
+                "1_ページ分の_ID_を取得する": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "続きがあるかを設定する": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "続きがあるか",
+                "value": "@equals(toLower(string(outputs('1_ページ分の_ID_を取得する')?['body']?['@Microsoft.Dynamics.CRM.morerecords'])), 'true')"
+              },
+              "runAfter": {
+                "元の件数に加える": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "続きがあれば次のページへ": {
+              "type": "If",
+              "expression": {
+                "equals": [
+                  "@variables('続きがあるか')",
+                  true
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "runAfter": {
+                "続きがあるかを設定する": [
+                  "Succeeded"
+                ]
+              },
+              "actions": {
+                "ページングCookieを設定する": {
+                  "type": "SetVariable",
+                  "inputs": {
+                    "name": "ページングCookie",
+                    "value": "paging-cookie=\"@{replace(replace(replace(decodeUriComponent(decodeUriComponent(first(split(last(split(outputs('1_ページ分の_ID_を取得する')?['body']?['@Microsoft.Dynamics.CRM.fetchxmlpagingcookie'],'pagingcookie=\"')),'\" ')))),'<','&lt;'),'>','&gt;'),'\"','&quot;')}\""
+                  },
+                  "runAfter": {}
+                },
+                "ページ番号を増やす": {
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "ページ番号",
+                    "value": 1
+                  },
+                  "runAfter": {
+                    "ページングCookieを設定する": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              }
+            },
+            "失敗したら繰り返しを抜ける": {
+              "type": "SetVariable",
+              "inputs": {
+                "name": "続きがあるか",
+                "value": false
+              },
+              "runAfter": {
+                "1_ページ分の_ID_を取得する": [
+                  "Failed",
+                  "TimedOut"
+                ]
+              }
+            }
+          }
+        },
+        "件数": {
+          "type": "Compose",
+          "inputs": {
+            "書き出した件数": "@length(outputs('行を一覧にする')?['body/value'])",
+            "元の件数": "@variables('元の件数')"
+          },
+          "runAfter": {
+            "最後のページまで数える": [
+              "Succeeded"
+            ]
+          }
+        },
+        "CSV_テーブルの作成": {
+          "type": "Table",
+          "inputs": {
+            "from": "@outputs('行を一覧にする')?['body/value']",
+            "format": "CSV"
+          },
+          "runAfter": {
+            "件数": [
+              "Succeeded"
+            ]
+          }
+        },
+        "件数が違うか": {
+          "type": "If",
+          "expression": {
+            "not": {
+              "equals": [
+                "@outputs('件数')?['書き出した件数']",
+                "@outputs('件数')?['元の件数']"
+              ]
+            }
+          },
+          "else": {
+            "actions": {}
+          },
+          "runAfter": {
+            "CSV_テーブルの作成": [
+              "Succeeded"
+            ]
+          },
+          "actions": {
+            "書き出しの漏れとして終了する": {
+              "type": "Terminate",
+              "inputs": {
+                "runStatus": "Failed",
+                "runError": {
+                  "code": "CountMismatch",
+                  "message": "書き出した件数 (@{outputs('件数')?['書き出した件数']}) と元の件数 (@{outputs('件数')?['元の件数']}) が違います。100,000 行を超えているか、書き出しの間に行が追加または削除されました。"
+                }
+              },
+              "runAfter": {}
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
